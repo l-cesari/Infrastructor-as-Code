@@ -1,8 +1,4 @@
----
 - name: Configure VTY lines
-  connection: network_cli
-  hosts: all
-  gather_facts: no
   tasks:
     - name: Configure VTY lines 0 4 for SSH only
       cisco.ios.ios_config:
