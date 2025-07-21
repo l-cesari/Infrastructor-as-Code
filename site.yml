@@ -1,6 +1,6 @@
 - name: Deploy base configuration
   hosts: all
-  gather_facts: false
+  gather_facts: no
   roles:
     - banner
     - hostname
