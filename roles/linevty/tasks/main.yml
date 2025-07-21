@@ -13,3 +13,17 @@
     lines:
       - transport input ssh
       - exec-timeout 5 0
+
+- name: Define ACL MGMT_ONLY for VTY access
+  cisco.ios.ios_config:
+    lines:
+      - ip access-list standard MGMT_ONLY
+      - permit 172.16.99.0 0.0.0.255
+
+
+- name: Configure VTY access-class for management IPs
+  cisco.ios.ios_config:
+    parents:
+      - line vty 0 15
+    lines:
+      - access-class MGMT_ONLY in
