@@ -1,10 +1,7 @@
----
 - name: Configure VTY lines for SSH only
   cisco.ios.ios_config:
-    lines:
-      - line vty 0 15
-    parents: []
+    parents: ['line vty 0 15']
     commands:
-      - "transport input ssh"
-      - "exec-timeout 5 0"
-      - "login local"
+      - transport input ssh
+      - exec-timeout 5 0
+      - login local
