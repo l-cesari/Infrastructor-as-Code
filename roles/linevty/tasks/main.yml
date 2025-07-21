@@ -1,21 +1,15 @@
-- name: Configure devices
-  hosts: all
-  gather_facts: no
-  connection: network_cli
+- name: Configure VTY lines 0 to 4
+  cisco.ios.ios_config:
+    parents:
+      - line vty 0 4
+    lines:
+      - transport input ssh
+      - exec-timeout 5 0
 
-  tasks:
-    - name: Configure VTY lines 0 to 4
-      cisco.ios.ios_config:
-        parents:
-          - line vty 0 4
-        lines:
-          - transport input ssh
-          - exec-timeout 5 0
-
-    - name: Configure VTY lines 5 to 15
-      cisco.ios.ios_config:
-        parents:
-          - line vty 5 15
-        lines:
-          - transport input ssh
-          - exec-timeout 5 0
+- name: Configure VTY lines 5 to 15
+  cisco.ios.ios_config:
+    parents:
+      - line vty 5 15
+    lines:
+      - transport input ssh
+      - exec-timeout 5 0
