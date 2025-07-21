@@ -1,0 +1,8 @@
+---
+- name: Configure local admin users
+  cisco.ios.ios_user:
+    name: "{{ item.name }}"
+    privilege: "{{ item.privilege }}"
+    configured_password: "{{ item.secret }}"
+    state: present
+  loop: "{{ local_users }}"

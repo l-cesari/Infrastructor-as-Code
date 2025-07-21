@@ -4,3 +4,5 @@
   roles:
     - banner
     - hostname
+    - linevty
+    - users
