@@ -8,3 +8,5 @@
   cisco.ios.ios_hostname:
     config:
       hostname: "{{ inventory_hostname }}"
+  vars:
+    ansible_command_timeout: 120

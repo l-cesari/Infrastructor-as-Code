@@ -1,0 +1,11 @@
+ansible-venv/
+group_vars/
+routers.yml
+switches.yml
+vault-pass.txt
+r1.yml
+r2.yml
+r3.yml
+sw1.yml
+sw2.yml
+sw3.yml
