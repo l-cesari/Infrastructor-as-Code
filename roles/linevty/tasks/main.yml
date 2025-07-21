@@ -1,8 +1,7 @@
-- name: Configure SSH-only VTY lines on IOS devices
-  hosts: all
+- name: Test VTY config
+  hosts: r1
   gather_facts: false
   connection: network_cli
-
   tasks:
   - name: Configure VTY lines 0 4 for SSH only
     cisco.ios.ios:
@@ -10,11 +9,9 @@
       lines:
         - transport input ssh
         - exec-timeout 5 0
-        - login local
-  - name: Configure VTY lines 0 4 for SSH only
+  - name: Configure VTY lines 5 15 for SSH only
     cisco.ios.ios:
       parents: line vty 5 15
       lines:
         - transport input ssh
         - exec-timeout 5 0
-        - login local
