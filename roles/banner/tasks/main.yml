@@ -1,0 +1,7 @@
+- name: Set banner
+  cisco.ios.ios_banner:
+    banner: motd
+    text: "{{ lookup('template', 'banner.j2') }}"
+    state: present
+    vars:
+      ansible_command_timeout: 120
