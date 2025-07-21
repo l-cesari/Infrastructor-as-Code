@@ -1,4 +1,3 @@
----
 - name: Configure local admin users
   cisco.ios.ios_user:
     name: "{{ item.name }}"
