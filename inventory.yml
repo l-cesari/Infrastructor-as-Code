@@ -1,0 +1,18 @@
+all:
+  children:
+    network:
+      children:
+        routers:
+          hosts:
+            r1:
+            r2:
+            r3:
+        switches:
+          children:
+            l3_switches:
+              hosts:
+                sw1:
+                sw2:
+            l2_switches:
+              hosts:
+                sw3:
