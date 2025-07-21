@@ -7,4 +7,4 @@
       - time-period 10080
       - hidekeys
       - maximum 14
-      - path flash:/archive_configs
+      - path flash:config_BK
