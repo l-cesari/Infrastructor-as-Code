@@ -1,6 +1,4 @@
 - name: Test VTY config
-  hosts: r1
-  gather_facts: false
   connection: network_cli
   tasks:
   - name: Configure VTY lines 0 4 for SSH only
