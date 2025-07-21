@@ -16,8 +16,9 @@
 
 - name: Define ACL MGMT_ONLY for VTY access
   cisco.ios.ios_config:
-    lines:
+    parents:
       - ip access-list standard MGMT_ONLY
+    lines:
       - permit 172.16.99.0 0.0.0.255
 
 
