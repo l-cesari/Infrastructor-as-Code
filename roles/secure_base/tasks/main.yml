@@ -17,8 +17,9 @@
 
 - name: Enable exec timeout on console
   cisco.ios.ios_config:
-    lines:
+    parents:
       - line con 0
+    lines:
       - password cisco
       - login
 
