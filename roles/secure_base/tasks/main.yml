@@ -20,8 +20,9 @@
     parents:
       - line con 0
     lines:
-      - password cisco
+      - password {{ console_password }}
       - login
+      - exec-timeout 5 0
 
 - name: Encrypt plain text passwords
   cisco.ios.ios_config:
