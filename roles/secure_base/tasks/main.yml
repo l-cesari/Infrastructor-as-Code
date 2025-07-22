@@ -19,7 +19,6 @@
   cisco.ios.ios_config:
     lines:
       - line con 0
-      - exec-timeout 5 0
       - password cisco
       - login
 
