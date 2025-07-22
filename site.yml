@@ -7,6 +7,7 @@
     - linevty
     - users
     - archive_config
+    - secure_base
 
 - name: Deploy base configuration for switches
   hosts: switches
@@ -17,3 +18,4 @@
     - linevty
     - users
     - archive_config
+    - secure_base
