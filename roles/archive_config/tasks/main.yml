@@ -3,8 +3,7 @@
     parents:
       - archive
     lines:
+      - path flash:config_BK
       - write-memory
       - time-period 10080
-      - hidekeys
       - maximum 14
-      - path flash:config_BK
