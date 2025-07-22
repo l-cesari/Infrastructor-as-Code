@@ -1,0 +1,22 @@
+- name: Disable HTTP server
+  cisco.ios.ios_config:
+    lines:
+      - no ip http server
+      - no ip http secure-server
+
+- name: Disable small TCP/UDP servers
+  cisco.ios.ios_config:
+    lines:
+      - no service tcp-small-servers
+      - no service udp-small-servers
+
+- name: Disable CDP if not required
+  cisco.ios.ios_config:
+    lines:
+      - no cdp run
+
+- name: Enable exec timeout on console
+  cisco.ios.ios_config:
+    lines:
+      - line con 0
+      - exec-timeout 5 0
