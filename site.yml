@@ -8,6 +8,7 @@
     - users
     - archive_config
     - secure_base
+    - snmp
 
 - name: Deploy base configuration for switches
   hosts: switches

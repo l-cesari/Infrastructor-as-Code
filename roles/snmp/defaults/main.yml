@@ -1,0 +1,4 @@
+---
+snmp_community: public
+snmp_location: Data Center Rack 1
+snmp_contact: admin@example.com

@@ -1,0 +1,8 @@
+---
+- name: Enable SNMP on Cisco device
+  cisco.ios.ios_config:
+    lines:
+      - snmp-server community {{ snmp_community }} RO
+      - snmp-server location {{ snmp_location }}
+      - snmp-server contact {{ snmp_contact }}
+    save_when: modified
