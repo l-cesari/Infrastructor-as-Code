@@ -1,8 +1,15 @@
-- name: Enable OSPF process (without networks)
+- name: Enable OSPF process
   cisco.ios.ios_config:
     lines:
       - router ospf {{ ospf_process }}
-  when: ospf_enabled | default(false)
+
+- name: Make interface routed (no switchport) if needed
+  cisco.ios.ios_config:
+    parents: "interface {{ item.interface }}"
+    lines:
+      - no switchport
+  when: item.switchport is defined and item.switchport == false
+  loop: "{{ ospf_interfaces }}"
 
 - name: Configure OSPF under interfaces
   cisco.ios.ios_config:
@@ -10,4 +17,3 @@
     lines:
       - ip ospf {{ ospf_process }} area {{ item.area }}
   loop: "{{ ospf_interfaces }}"
-  when: ospf_enabled | default(false)
