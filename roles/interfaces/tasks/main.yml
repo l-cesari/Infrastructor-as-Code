@@ -20,5 +20,5 @@
     config:
       - name: "{{ item.name }}"
         ipv4:
-          address: "{{ item.address }}"
+          - address: "{{ item.address }}"
   loop: "{{ interfaces }}"
