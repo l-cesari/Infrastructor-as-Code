@@ -11,3 +11,4 @@ interfaces:
     enabled: true
     mode: "layer3"
     address: "10.0.0.14/30"
+    switchport: false
