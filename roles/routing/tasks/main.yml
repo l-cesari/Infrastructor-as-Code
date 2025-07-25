@@ -9,7 +9,7 @@
     parents: router ospf {{ ospf_process }}
     lines:
       - router-id {{ ospf_router_id }}
-      - network type point-to-point
+      - ip ospf network point-to-point
       - no passive-interface "{{ item.interface }}"
   when: ospf_interfaces is defined
   loop: "{{ ospf_interfaces }}"
