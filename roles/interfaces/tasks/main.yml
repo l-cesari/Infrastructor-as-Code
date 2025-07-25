@@ -4,7 +4,8 @@
       - name: "{{ item.name }}"
         description: "{{ item.description }}"
         enabled: "{{ item.enabled }}"
-        mode: "{{ item.mode }}"
+        mode: "{{ item.mode }}"  
+          when: item.mode is defined and item.mode == "layer3"
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info
