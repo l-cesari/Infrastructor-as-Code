@@ -2,14 +2,7 @@
   hosts: routers
   gather_facts: no
   roles:
-    - banner
-    - hostname
-    - linevty
-    - users
-    - archive_config
-    - secure_base
-    - snmp
-
+    - routing
 - name: Deploy base configuration for switches
   hosts: switches
   gather_facts: no
@@ -20,3 +13,4 @@
     - users
     - archive_config
     - secure_base
+    - snmp
