@@ -27,3 +27,5 @@ ospf_interfaces:
     area: 0 
   - interface: GigabitEthernet0/1
     area: 0
+  - interface: GigabitEthernet0/2
+    area: 0

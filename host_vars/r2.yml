@@ -4,13 +4,28 @@ interfaces:
   - name: GigabitEthernet0/0
     ip: 10.0.0.2
     mask: 255.255.255.252
+    description: "Point To Point"
+    enabled: true
+    address: 10.0.0.2/30
+    area: 0
   - name: GigabitEthernet0/1
     ip: 10.0.0.5
     mask: 255.255.255.252
-ospf_enabled: true
-ospf_process: 1
+    description: "Point To Point"
+    enabled: true
+    address: 10.0.0.5/30
+    area: 0
+  - name: GigabitEthernet0/2
+    ip: 10.0.0.17
+    mask: 255.255.255.252
+    description: "Point To Point"
+    enabled: true
+    address: 10.0.0.17/30
+    area: 0
 ospf_interfaces:
   - interface: GigabitEthernet0/0
-    area: 0
+    area: 0 
   - interface: GigabitEthernet0/1
+    area: 0
+  - interface: GigabitEthernet0/2
     area: 0
