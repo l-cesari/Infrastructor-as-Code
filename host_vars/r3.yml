@@ -6,7 +6,6 @@ interfaces:
     mask: 255.255.255.252
     description: "Point To Point"
     enabled: true
-    mode: "layer3"
     address: 10.0.0.6/30
     area: 0
   - name: GigabitEthernet0/1
@@ -14,7 +13,6 @@ interfaces:
     mask: 255.255.255.252
     description: "Point To Point"
     enabled: true
-    mode: "layer3"
     address: 10.0.0.9/30
     area: 0
   - name: GigabitEthernet0/2
@@ -22,7 +20,6 @@ interfaces:
     mask: 255.255.255.252
     description: "Point To Point"
     enabled: true
-    mode: "layer3"
     address: 10.0.0.11/30
     area: 0
 ospf_interfaces:
