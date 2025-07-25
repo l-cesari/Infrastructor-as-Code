@@ -2,16 +2,19 @@
   cisco.ios.ios_config:
     lines:
       - router ospf {{ ospf_process }}
+  when: ospf_interfaces is defined
 
 - name: Configure OSPF router ID
   cisco.ios.ios_config:
     parents: router ospf {{ ospf_process }}
     lines:
       - router-id {{ ospf_router_id }}
+  when: ospf_interfaces is defined
 
 - name: Configure OSPF under interfaces
   cisco.ios.ios_config:
     parents: "interface {{ item.interface }}"
     lines:
       - ip ospf {{ ospf_process }} area {{ item.area }}
+  when: ospf_interfaces is defined
   loop: "{{ ospf_interfaces }}"
