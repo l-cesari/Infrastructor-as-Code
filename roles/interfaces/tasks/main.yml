@@ -3,9 +3,8 @@
     config:
       - name: "{{ item.name }}"
         mode: "{{ item.mode }}"
-  when: item.switchport is defined and item.switchport == false
+  when: item.switchport is defined and item.switchport == false and interfaces is defined
   loop: "{{ interfaces }}"
-
 - name: Enable and change mode on interfaces
   cisco.ios.ios_interfaces:
     config:
