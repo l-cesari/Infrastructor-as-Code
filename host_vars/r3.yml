@@ -20,7 +20,7 @@ interfaces:
     mask: 255.255.255.252
     description: "Point To Point"
     enabled: true
-    address: 10.0.0.11/30
+    address: 10.0.0.13/30
     area: 0
 ospf_interfaces:
   - interface: GigabitEthernet0/0
