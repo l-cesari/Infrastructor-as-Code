@@ -3,13 +3,10 @@
     lines:
       - router ospf {{ ospf_process }}
 
-- name: Make interface routed (no switchport) if needed
+- name: Configure OSPF router ID
   cisco.ios.ios_config:
-    parents: "interface {{ item.interface }}"
     lines:
-      - no switchport
-  when: item.switchport is defined and item.switchport == false
-  loop: "{{ ospf_interfaces }}"
+      - router-id {{ ospf_router_id }}
 
 - name: Configure OSPF under interfaces
   cisco.ios.ios_config:
