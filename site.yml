@@ -3,8 +3,10 @@
   gather_facts: no
   roles:
     - interfaces
+    - routing
 - name: Deploy base configuration for switches
   hosts: switches
   gather_facts: no
   roles:
     - interfaces
+    - routing
