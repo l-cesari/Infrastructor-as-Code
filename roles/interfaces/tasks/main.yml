@@ -1,16 +1,16 @@
 - name: Enable and change mode on interfaces
   cisco.ios.ios_interfaces:
     config:
-      - name: {{ item.name }} 
+      - name: "{{ item.name }}"
         description: "{{ item.description }}"
-        enabled: {{ item.enabled }}
-        mode: {{ item.mode }}
+        enabled: "{{ item.enabled }}"
+        mode: "{{ item.mode }}"
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info
   cisco.ios.ios_l3_interfaces:
     config:
-      - name: {{ item.name }}
+      - name: "{{ item.name }}"
         ipv4:
           address: "{{ item.address }}"
   loop: "{{ interfaces }}"
