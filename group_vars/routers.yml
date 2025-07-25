@@ -11,3 +11,5 @@ local_users:
     privilege: 15
     secret: "cisco"     
 console_password: cisco 
+ospf_process: 1
+ospf_enabled: true

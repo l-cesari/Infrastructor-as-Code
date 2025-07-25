@@ -1,2 +1,13 @@
 ansible_host: 172.16.99.22
 ospf_router_id: 22.22.22.22
+ospf_process: 1
+ospf_enabled: true
+ospf_interfaces:
+  - interface: GigabitEthernet0/0
+    area: 0
+interfaces:
+  - name: GigabitEthernet0/0
+    description: "Uplink"
+    enabled: true
+    mode: "layer3"
+    address: "10.0.0.12/30"
