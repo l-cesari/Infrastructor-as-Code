@@ -1,11 +1,18 @@
+- name: Check if is a switchport and change mode if item.switchport
+  cisco.ios.ios_interfaces:
+    config:
+      - name: "{{ item.name }}"
+        mode: "{{ item.mode }}"
+  when: item.switchport is defined and item.switchport == false
+  loop: "{{ interfaces }}"
+
 - name: Enable and change mode on interfaces
   cisco.ios.ios_interfaces:
     config:
       - name: "{{ item.name }}"
         description: "{{ item.description }}"
         enabled: "{{ item.enabled }}"
-        mode: "{{ item.mode }}"  
-          when: item.mode is defined and item.mode == "layer3"
+
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info

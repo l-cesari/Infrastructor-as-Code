@@ -13,3 +13,4 @@ local_users:
 console_password: cisco 
 ospf_process: 1
 ospf_enabled: true
+mode: "layer3"
