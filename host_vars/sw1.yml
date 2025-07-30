@@ -10,3 +10,18 @@ interfaces:
     mode: "layer3"
     address: "10.0.0.18/30"
     switchport: false
+l2_interfaces:
+  - name: GigabitEthernet0/2
+    l2_mode: trunk
+    access_vlan: 10
+    trunk_vlans: "10,20,30,99,111"
+    native_vlan: 111
+    encapsulation: dot1q
+    switchport: true
+  - name : GigabitEthernet0/3
+    l2_mode: access
+    access_vlan: 10
+    switchport: true
+    trunk_vlans: "10,20,30,99,111"
+    native_vlan: 111
+    encapsulation: dot1q

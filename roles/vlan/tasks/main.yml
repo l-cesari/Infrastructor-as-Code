@@ -1,0 +1,39 @@
+- name: Replace vlan and L2 interfaces configuration
+
+  cisco.ios.ios_vlans:
+    config:
+      - name: Vlan_10
+        vlan_id: 10
+        state: active
+        shutdown: disabled
+      - name: Vlan_20
+        vlan_id: 20
+        state: active
+        shutdown: disabled
+      - name: Vlan_30
+        vlan_id: 30
+        state: active
+        shutdown: disabled
+      - name: Vlan_99
+        vlan_id: 99
+        state: active
+        shutdown: disabled
+      - name: Vlan_111
+        vlan_id: 111
+        state: active
+        shutdown: disabled
+    state: replaced
+
+  cisco.ios.ios_l2_interfaces:
+    config:
+      - name: "{{ item.name }}"
+        mode: "{{ item.l2_mode }}"
+        access:
+          vlan: "{{ item.access_vlan }}"
+        trunk:
+          allowed_vlans: "{{ item.trunk_vlans }}"
+          native_vlan: "{{ item.native_vlan }}"
+          encapsulation: "{{ item.encapsulation }}"
+    state: replaced
+    when: l2_interfaces is defined
+    loop: "{{ l2_interfaces }}"
