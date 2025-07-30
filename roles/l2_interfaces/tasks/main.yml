@@ -4,7 +4,6 @@
       - name: "{{ item.name }}"
         trunk:
           encapsulation: "{{ item.encapsulation }}"
-        mode: "{{ item.l2_mode }}"
     state: merged
   loop: "{{ l2_interfaces }}"
   
