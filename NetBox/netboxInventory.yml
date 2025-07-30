@@ -1,5 +1,5 @@
 ---
-# netbox_inventory.yml file in YAML format
-# Example command line: ansible-inventory -v --list -i netbox_inventory.yml
 plugin: netbox.netbox.nb_inventory
 api_endpoint: https://infv5600.cloud.netboxapp.com/
+api_token: "{{ lookup('env', 'NETBOX_API_TOKEN') }}"
+validate_certs: true  # false if your cert is self-signed
