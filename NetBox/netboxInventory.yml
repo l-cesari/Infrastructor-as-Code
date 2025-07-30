@@ -3,5 +3,3 @@
 # Example command line: ansible-inventory -v --list -i netbox_inventory.yml
 plugin: netbox.netbox.nb_inventory
 api_endpoint: https://infv5600.cloud.netboxapp.com/
-
-validate_certs: True
