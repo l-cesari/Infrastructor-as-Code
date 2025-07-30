@@ -10,5 +10,4 @@
           native_vlan: "{{ item.native_vlan }}"
           encapsulation: "{{ item.encapsulation }}"
     state: replaced
-    when: l2_interfaces is defined
     loop: "{{ l2_interfaces }}"
