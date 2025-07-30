@@ -3,7 +3,7 @@
     config:
       - name: "{{ item.name }}"
         mode: "{{ item.mode }}"
-  when: item.switchport is defined and item.switchport == false and interfaces is defined
+  when: item.switchport is defined and item.switchport == false
   loop: "{{ interfaces }}"
 - name: Enable and change mode on interfaces
   cisco.ios.ios_interfaces:
@@ -11,7 +11,7 @@
       - name: "{{ item.name }}"
         description: "{{ item.description }}"
         enabled: "{{ item.enabled }}"
-
+  when: interfaces is defined
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info
