@@ -2,12 +2,5 @@
   hosts: all
   gather_facts: no
   roles:
-    - banner
-    - hostname
-    - users
-    - linevty
-    - interfaces
-    - routing
-    - secure_base
-    - snmp
-    - archive_config
+    - vlans
+    - l2_interfaces
