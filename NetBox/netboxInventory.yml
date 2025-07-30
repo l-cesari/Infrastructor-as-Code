@@ -1,0 +1,10 @@
+---
+# netbox_inventory.yml file in YAML format
+# Example command line: ansible-inventory -v --list -i netbox_inventory.yml
+plugin: netbox.netbox.nb_inventory
+api_endpoint: https://infv5600.cloud.netboxapp.com/api/
+api_token: ce3dc725c7cdfd267af1f042f3c1ce3eb2019b60
+validate_certs: True
+config_context: False
+group_by:
+  - device_roles
