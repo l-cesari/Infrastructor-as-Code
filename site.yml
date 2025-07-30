@@ -11,3 +11,5 @@
     - secure_base
     - snmp
     - archive_config
+    - vlan
+    - l2_interfaces

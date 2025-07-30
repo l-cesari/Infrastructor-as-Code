@@ -1,2 +1,26 @@
 ansible_host: 172.16.99.23
 ospf_router_id: 23.23.23.23
+l2_interfaces:
+  - name: GigabitEthernet0/2
+    l2_mode: trunk
+    access_vlan: 10
+    trunk_vlans: "10,20,30,99,111"
+    native_vlan: 111
+    encapsulation: dot1q
+    switchport: true
+
+  - name : GigabitEthernet0/3
+    l2_mode: trunk
+    access_vlan: 10
+    trunk_vlans: "10,20,30,99,111"
+    native_vlan: 111
+    encapsulation: dot1q
+    switchport: true
+  
+  - name : GigabitEthernet0/0
+    l2_mode: access
+    access_vlan: 10
+    trunk_vlans: "10,20,30,99,111"
+    native_vlan: 111
+    encapsulation: dot1q
+    switchport: true

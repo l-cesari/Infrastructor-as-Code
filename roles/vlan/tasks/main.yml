@@ -1,0 +1,24 @@
+- name: Create vlans
+  cisco.ios.ios_vlans:
+    config:
+      - name: Vlan_10
+        vlan_id: 10
+        state: active
+        shutdown: disabled
+      - name: Vlan_20
+        vlan_id: 20
+        state: active
+        shutdown: disabled
+      - name: Vlan_30
+        vlan_id: 30
+        state: active
+        shutdown: disabled
+      - name: Vlan_99
+        vlan_id: 99
+        state: active
+        shutdown: disabled
+      - name: Vlan_111
+        vlan_id: 111
+        state: active
+        shutdown: disabled
+    state: merged
