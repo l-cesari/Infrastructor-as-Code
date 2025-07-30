@@ -10,4 +10,4 @@
           native_vlan: "{{ item.native_vlan }}"
           encapsulation: "{{ item.encapsulation }}"
     state: merged
-    loop: "{{ l2_interfaces }}"
+  loop: "{{ l2_interfaces }}"
