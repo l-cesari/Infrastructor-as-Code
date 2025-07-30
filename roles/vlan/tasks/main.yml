@@ -21,4 +21,4 @@
         vlan_id: 111
         state: active
         shutdown: disabled
-    state: replaced
+    state: merged

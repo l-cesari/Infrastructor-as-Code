@@ -9,5 +9,5 @@
           allowed_vlans: "{{ item.trunk_vlans }}"
           native_vlan: "{{ item.native_vlan }}"
           encapsulation: "{{ item.encapsulation }}"
-    state: replaced
+    state: merged
     loop: "{{ l2_interfaces }}"
