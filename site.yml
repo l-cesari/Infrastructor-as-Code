@@ -2,5 +2,5 @@
   hosts: all
   gather_facts: no
   roles:
-    - vlans
+    - vlan
     - l2_interfaces
