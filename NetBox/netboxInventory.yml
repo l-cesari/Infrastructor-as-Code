@@ -3,10 +3,5 @@
 # Example command line: ansible-inventory -v --list -i netbox_inventory.yml
 plugin: netbox.netbox.nb_inventory
 api_endpoint: https://infv5600.cloud.netboxapp.com/
-api_token: 7d4ba383cefeacdc34153081af566c577148b1c4
-netbox_url: https://infv5600.cloud.netboxapp.com/
-netbox_token: 7d4ba383cefeacdc34153081af566c577148b1c4
+
 validate_certs: True
-config_context: False
-group_by:
-  - device_roles
