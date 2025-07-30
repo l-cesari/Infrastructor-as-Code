@@ -1,4 +1,4 @@
-- name: Forst set encapsulation to DOT1Q
+- name: First set encapsulation to DOT1Q
   cisco.ios.ios_l2_interfaces:
     config:
       - name: "{{ item.name }}"
