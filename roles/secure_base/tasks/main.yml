@@ -36,9 +36,9 @@
       - line con 0
     lines:
       - exec-timeout 5 0  
-      - password {{ console_password }}
+      - password {{ console_password | string }}
       - login
-
+    no_log: true
   when: "'line con 0' not in current_config.stdout[0] or 'exec-timeout 5 0' not in current_config.stdout[0]"
 
 - name: Encrypt plain text passwords if not encrypted
@@ -46,3 +46,4 @@
     lines:
       - service password-encryption
   when: "'service password-encryption' not in current_config.stdout[0]"
+

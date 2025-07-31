@@ -5,3 +5,4 @@
     configured_password: "{{ item.secret }}"
     state: present
   loop: "{{ local_users }}"
+  no_log: true

@@ -4,6 +4,7 @@
     commands:
       - show running-config | section snmp-server
   register: current_snmp_config
+  no_log: true
 
 - name: Check if SNMP configuration needs update
   ansible.builtin.set_fact:
@@ -20,4 +21,5 @@
       - snmp-server contact {{ snmp_contact }}
     save_when: modified
   when: update_snmp
+  no_log: true
 

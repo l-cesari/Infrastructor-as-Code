@@ -3,6 +3,7 @@
     commands:
       - show running-config | include line vty
   register: current_vty_config
+  no_log: true
 
 - name: Configure VTY lines 0 to 4
   cisco.ios.ios_config:
@@ -12,6 +13,7 @@
       - exec-timeout 5 0
       - transport input ssh
   when: "not (current_vty_config.stdout[0] | regex_search('line vty 0 4.*transport input ssh.*exec-timeout 5 0'))"
+  no_log: true
 
 - name: Configure VTY lines 5 to 15
   cisco.ios.ios_config:
@@ -21,6 +23,7 @@
       - exec-timeout 5 0
       - transport input ssh
   when: "not (current_vty_config.stdout[0] | regex_search('line vty 5 15.*transport input ssh.*exec-timeout 5 0'))"
+  no_log: true
 
 - name: Define ACL MGMT_ONLY for VTY access
   cisco.ios.ios_config:
@@ -29,6 +32,7 @@
     lines:
       - permit 172.16.99.0 0.0.0.255
   when: "'ip access-list standard MGMT_ONLY' not in current_vty_config.stdout[0]"
+  no_log: true
 
 - name: Configure VTY access-class for management IPs
   cisco.ios.ios_config:
@@ -37,6 +41,7 @@
     lines:
       - access-class MGMT_ONLY in
   when: "'access-class MGMT_ONLY in' not in current_vty_config.stdout[0]"
+  no_log: true
 
 - name: Configure VTY access-class for management IPs
   cisco.ios.ios_config:
@@ -45,4 +50,5 @@
     lines:
       - access-class MGMT_ONLY in
   when: "'access-class MGMT_ONLY in' not in current_vty_config.stdout[0]"
+  no_log: true
 
