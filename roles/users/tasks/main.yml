@@ -6,8 +6,7 @@
 
 - name: Check if user configuration needs update
   ansible.builtin.set_fact:
-    update_users: >
-      {{ not ('username {{ item.name }} privilege {{ item.privilege }} secret {{ item.secret }}' in current_user_config.stdout[0]) }}
+    update_users: "{{ current_user_config.stdout[0] | regex_search('username ' + item.name + ' privilege ' + item.privilege + ' secret ' + item.secret, none) is none }}"
   loop: "{{ local_users }}"
 
 - name: Configure local admin users
@@ -16,6 +15,9 @@
     privilege: "{{ item.privilege }}"
     configured_password: "{{ item.secret }}"
     state: present
-  when: item.update_users
+  when: update_users
   loop: "{{ local_users }}"
-
+  failed_when: update_users is not defined
+  vars:
+    msg: |-
+      The conditional check 'update_users' failed. The error was: error while evaluating conditional (update_users): 'dict object' has no attribute 'update_users'
