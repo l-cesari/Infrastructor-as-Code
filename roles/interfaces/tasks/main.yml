@@ -24,7 +24,7 @@
       - name: "{{ item.name }}"
         description: "{{ item.description }}"
         enabled: "{{ item.enabled }}"
-  when: update_interfaces | interfaces is defined
+  when: update_interfaces and interfaces is defined
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info
