@@ -13,7 +13,7 @@
     - linevty
 
 - name: Deploy switches only configuratin
-  hosts: all
+  hosts: switches
   gather_facts: no
   roles:
     - l2_interfaces
