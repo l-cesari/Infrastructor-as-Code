@@ -1,6 +1,6 @@
 - name: Deploy base configuration
   hosts: all
-  gather_facts: no
+  gather_facts: false
   roles:
     - hostname
     - banner
@@ -14,7 +14,7 @@
 
 - name: Deploy switches only configuratin
   hosts: switches
-  gather_facts: no
+  gather_facts: false
   roles:
     - l2_interfaces
     - vlan
