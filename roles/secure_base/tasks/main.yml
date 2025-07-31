@@ -35,9 +35,10 @@
     parents:
       - line con 0
     lines:
+      - exec-timeout 5 0  
       - password {{ console_password }}
       - login
-      - exec-timeout 5 0
+
   when: "'line con 0' not in current_config.stdout[0] or 'exec-timeout 5 0' not in current_config.stdout[0]"
 
 - name: Encrypt plain text passwords if not encrypted
