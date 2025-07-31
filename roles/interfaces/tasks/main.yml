@@ -15,7 +15,7 @@
     config:
       - name: "{{ item.name }}"
         mode: "{{ item.mode }}"
-  when: item.switchport is defined and item.switchport == false and update_interfaces
+  when: item.switchport is defined and item.switchport == false and update_interfaces and interfaces is defined
   loop: "{{ interfaces }}"
 
 - name: Enable and change mode on interfaces
@@ -33,5 +33,5 @@
       - name: "{{ item.name }}"
         ipv4:
           - address: "{{ item.address }}"
-  when: update_interfaces
+  when: update_interfaces and interfaces is defined
   loop: "{{ interfaces }}"
