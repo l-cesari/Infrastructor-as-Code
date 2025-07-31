@@ -3,13 +3,3 @@
   gather_facts: no
   roles:
     - banner
-    - hostname
-    - users
-    - linevty
-    - interfaces
-    - routing
-    - secure_base
-    - snmp
-    - archive_config
-    - vlan
-    - l2_interfaces
