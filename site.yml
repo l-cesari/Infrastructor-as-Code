@@ -1,4 +1,4 @@
-- name: Deploy base configuration for routers
+- name: Deploy base configuration
   hosts: all
   gather_facts: no
   roles:
@@ -6,11 +6,15 @@
     - banner
     - users
     - interfaces
-    - l2_interfaces
     - routing
     - snmp
     - secure_base
-    - vlan
     - users
     - linevty
 
+- name: Deploy switches only configuratin
+  hosts: all
+  gather_facts: no
+  roles:
+    - l2_interfaces
+    - vlan
