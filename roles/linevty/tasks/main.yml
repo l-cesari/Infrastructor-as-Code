@@ -33,7 +33,15 @@
 - name: Configure VTY access-class for management IPs
   cisco.ios.ios_config:
     parents:
-      - line vty 0 15
+      - line vty 0 4
+    lines:
+      - access-class MGMT_ONLY in
+  when: "'access-class MGMT_ONLY in' not in current_vty_config.stdout[0]"
+
+- name: Configure VTY access-class for management IPs
+  cisco.ios.ios_config:
+    parents:
+      - line vty 5 15
     lines:
       - access-class MGMT_ONLY in
   when: "'access-class MGMT_ONLY in' not in current_vty_config.stdout[0]"
