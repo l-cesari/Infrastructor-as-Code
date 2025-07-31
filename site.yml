@@ -12,4 +12,4 @@
     - secure_base
     - vlan
     - users
-    - line vty
+    - linevty
