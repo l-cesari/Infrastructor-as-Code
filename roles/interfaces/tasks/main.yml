@@ -8,6 +8,7 @@
   ansible.builtin.set_fact:
     update_interfaces: >
       {{ interfaces | selectattr('name', 'in', current_interface_config.stdout[0]) | map('extract', 'name') | list | length < interfaces | length }}
+  when: interfaces is defined
 
 - name: Check if is a switchport and change mode if item.switchport
   cisco.ios.ios_interfaces:
