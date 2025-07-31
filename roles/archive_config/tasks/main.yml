@@ -1,3 +1,9 @@
+- name: Check if archive config needs to be updated
+  cisco.ios.ios_command:
+    commands:
+      - show archive
+  register: current_archive_config
+
 - name: Configure archive for running config backups
   cisco.ios.ios_config:
     parents:
@@ -7,3 +13,5 @@
       - write-memory
       - time-period 10080
       - maximum 14
+  when: "current_archive_config.stdout[0] != 'Archive\n  path flash:config_BK\n  write-memory\n  time-period 10080\n  maximum 14\n'"
+

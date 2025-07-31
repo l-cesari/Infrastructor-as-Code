@@ -1,17 +1,29 @@
+- name: Gather current interface configuration
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | section interface
+  register: current_interface_config
+
+- name: Set fact to determine if interface configuration is needed
+  ansible.builtin.set_fact:
+    update_interfaces: >
+      {{ interfaces | selectattr('name', 'in', current_interface_config.stdout[0]) | map('extract', 'name') | list | length < interfaces | length }}
+
 - name: Check if is a switchport and change mode if item.switchport
   cisco.ios.ios_interfaces:
     config:
       - name: "{{ item.name }}"
         mode: "{{ item.mode }}"
-  when: item.switchport is defined and item.switchport == false
+  when: item.switchport is defined and item.switchport == false and update_interfaces
   loop: "{{ interfaces }}"
+
 - name: Enable and change mode on interfaces
   cisco.ios.ios_interfaces:
     config:
       - name: "{{ item.name }}"
         description: "{{ item.description }}"
         enabled: "{{ item.enabled }}"
-  when: interfaces is defined
+  when: update_interfaces
   loop: "{{ interfaces }}"
 
 - name: Configure addressing info
@@ -20,4 +32,5 @@
       - name: "{{ item.name }}"
         ipv4:
           - address: "{{ item.address }}"
+  when: update_interfaces
   loop: "{{ interfaces }}"

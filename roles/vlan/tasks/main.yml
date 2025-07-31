@@ -1,4 +1,19 @@
-- name: Create vlans
+- name: Gather current VLAN configuration
+  cisco.ios.ios_command:
+    commands:
+      - show vlan brief
+  register: current_vlan_config
+
+- name: Set fact to determine if VLAN configuration is needed
+  ansible.builtin.set_fact:
+    update_vlans: >
+      {{ not ('Vlan_10' in current_vlan_config.stdout[0] and
+              'Vlan_20' in current_vlan_config.stdout[0] and
+              'Vlan_30' in current_vlan_config.stdout[0] and
+              'Vlan_99' in current_vlan_config.stdout[0] and
+              'Vlan_111' in current_vlan_config.stdout[0]) }}
+
+- name: Create VLANs if needed
   cisco.ios.ios_vlans:
     config:
       - name: Vlan_10
@@ -22,3 +37,4 @@
         state: active
         shutdown: disabled
     state: merged
+  when: update_vlans

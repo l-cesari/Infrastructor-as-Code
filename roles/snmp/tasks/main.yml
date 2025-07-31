@@ -1,4 +1,17 @@
 ---
+- name: Gather current SNMP configuration
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | section snmp-server
+  register: current_snmp_config
+
+- name: Check if SNMP configuration needs update
+  ansible.builtin.set_fact:
+    update_snmp: >
+      {{ not (current_snmp_config.stdout[0] | regex_search('snmp-server community ' + snmp_community + ' RO') and
+              current_snmp_config.stdout[0] | regex_search('snmp-server location ' + snmp_location) and
+              current_snmp_config.stdout[0] | regex_search('snmp-server contact ' + snmp_contact)) }}
+
 - name: Enable SNMP on Cisco device
   cisco.ios.ios_config:
     lines:
@@ -6,3 +19,5 @@
       - snmp-server location {{ snmp_location }}
       - snmp-server contact {{ snmp_contact }}
     save_when: modified
+  when: update_snmp
+
