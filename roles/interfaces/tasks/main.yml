@@ -33,5 +33,5 @@
       - name: "{{ item.name }}"
         ipv4:
           - address: "{{ item.address }}"
-  when: update_interfaces and interfaces is defined
+  when: interfaces is defined and update_interfaces
   loop: "{{ interfaces }}"
