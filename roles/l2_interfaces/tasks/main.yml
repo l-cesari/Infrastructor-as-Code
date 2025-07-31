@@ -1,6 +1,6 @@
 - name: Gather L2 interfaces configuration
   cisco.ios.ios_l2_interfaces:
-    state: gather
+    state: parsed
   register: current_l2_config
 
 - name: Check if L2 interfaces configuration needs update
