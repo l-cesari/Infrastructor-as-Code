@@ -1,6 +1,15 @@
-- name: Deploy base configuration for routers
+- name: Deploy base configuration
   hosts: all
   gather_facts: no
   roles:
-    - linevty
-
+    - hostname
+    - banner
+    - users
+    - interfaces
+    - l2_interfaces
+    - routing
+    - snmp
+    - secure_base
+    - vlan
+    - users
+    - line vty

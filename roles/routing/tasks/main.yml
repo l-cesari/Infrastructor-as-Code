@@ -1,8 +1,21 @@
+- name: Gather current OSPF configuration
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | section router ospf
+  register: current_ospf_config
+
+- name: Check if OSPF configuration needs update
+  ansible.builtin.set_fact:
+    update_ospf: >
+      {{ not (current_ospf_config.stdout[0] | regex_search('router ospf ' + ospf_process) and
+              current_ospf_config.stdout[0] | regex_search('router-id ' + ospf_router_id) and
+              all(not item.interface in current_ospf_config.stdout[0] for item in ospf_interfaces)) }}
+
 - name: Enable OSPF process
   cisco.ios.ios_config:
     lines:
       - router ospf {{ ospf_process }}
-  when: ospf_interfaces is defined
+  when: update_ospf
 
 - name: Configure OSPF router ID
   cisco.ios.ios_config:
@@ -10,7 +23,7 @@
     lines:
       - router-id {{ ospf_router_id }}
       - no passive-interface {{ item.interface }}
-  when: ospf_interfaces is defined
+  when: update_ospf
   loop: "{{ ospf_interfaces }}"
 
 - name: Configure OSPF under interfaces
@@ -19,5 +32,5 @@
     lines:
       - ip ospf {{ ospf_process }} area {{ item.area }}
       - ip ospf network point-to-point
-  when: ospf_interfaces is defined
+  when: update_ospf
   loop: "{{ ospf_interfaces }}"

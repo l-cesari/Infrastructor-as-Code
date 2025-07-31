@@ -1,21 +1,36 @@
-- name: Disable HTTP server
+- name: Gather current config
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | include ip http server
+      - show running-config | include ip http secure-server
+      - show running-config | include service tcp-small-servers
+      - show running-config | include service udp-small-servers
+      - show running-config | include cdp run
+      - show running-config | include ^line con 0
+      - show running-config | include service password-encryption
+  register: current_config
+
+- name: Disable HTTP server if not disabled
   cisco.ios.ios_config:
     lines:
       - no ip http server
       - no ip http secure-server
+  when: "'ip http server' in current_config.stdout[0] or 'ip http secure-server' in current_config.stdout[0]"
 
-- name: Disable small TCP/UDP servers
+- name: Disable small TCP/UDP servers if not disabled
   cisco.ios.ios_config:
     lines:
       - no service tcp-small-servers
       - no service udp-small-servers
+  when: "'service tcp-small-servers' in current_config.stdout[0] or 'service udp-small-servers' in current_config.stdout[0]"
 
-- name: Disable CDP if not required
+- name: Disable CDP if not disabled
   cisco.ios.ios_config:
     lines:
       - no cdp run
+  when: "'cdp run' in current_config.stdout[0]"
 
-- name: Enable exec timeout on console
+- name: Enable exec timeout on console if not enabled
   cisco.ios.ios_config:
     parents:
       - line con 0
@@ -23,8 +38,10 @@
       - password {{ console_password }}
       - login
       - exec-timeout 5 0
+  when: "'line con 0' not in current_config.stdout[0] or 'exec-timeout 5 0' not in current_config.stdout[0]"
 
-- name: Encrypt plain text passwords
+- name: Encrypt plain text passwords if not encrypted
   cisco.ios.ios_config:
     lines:
       - service password-encryption
+  when: "'service password-encryption' not in current_config.stdout[0]"

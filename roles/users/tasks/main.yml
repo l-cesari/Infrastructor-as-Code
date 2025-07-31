@@ -1,7 +1,21 @@
+- name: Gather current local user configuration
+  cisco.ios.ios_command:
+    commands:
+      - show running-config | section username
+  register: current_user_config
+
+- name: Check if user configuration needs update
+  ansible.builtin.set_fact:
+    update_users: >
+      {{ not ('username {{ item.name }} privilege {{ item.privilege }} secret {{ item.secret }}' in current_user_config.stdout[0]) }}
+  loop: "{{ local_users }}"
+
 - name: Configure local admin users
   cisco.ios.ios_user:
     name: "{{ item.name }}"
     privilege: "{{ item.privilege }}"
     configured_password: "{{ item.secret }}"
     state: present
+  when: item.update_users
   loop: "{{ local_users }}"
+
