@@ -9,8 +9,8 @@
     parents:
       - line vty 0 4
     lines:
-      - transport input ssh
       - exec-timeout 5 0
+      - transport input ssh
   when: "not (current_vty_config.stdout[0] | regex_search('line vty 0 4.*transport input ssh.*exec-timeout 5 0'))"
 
 - name: Configure VTY lines 5 to 15
@@ -18,8 +18,8 @@
     parents:
       - line vty 5 15
     lines:
-      - transport input ssh
       - exec-timeout 5 0
+      - transport input ssh
   when: "not (current_vty_config.stdout[0] | regex_search('line vty 5 15.*transport input ssh.*exec-timeout 5 0'))"
 
 - name: Define ACL MGMT_ONLY for VTY access
