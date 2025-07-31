@@ -1,5 +1,8 @@
-- name: Set hostname
-  cisco.ios.ios_hostname:
-    config:
-      hostname: "{{ inventory_hostname }}"
+- name: Gather current hostname
+  cisco.ios.ios_facts:
+    gather_subset: '!all'
+    gather_network_resources: hostname
 
+- name: Check if hostname needs update
+  ansible.builtin.set_fact:
+    update_hostname: "{{ ansible_net_hostname != inventory_hostname }}"
