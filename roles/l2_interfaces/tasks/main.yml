@@ -5,7 +5,7 @@
 
 - name: Check if L2 interfaces configuration needs update
   ansible.builtin.set_fact:
-    update_l2_config: "{{ current_l2_config.ansible_facts.ios_l2_interfaces | difference(l2_interfaces) | length > 0 }}"
+    update_l2_config: "{{ current_l2_config.ios_l2_interfaces | difference(l2_interfaces) | length > 0 }}"
 
 - name: Replace vlan and L2 interfaces configuration
   cisco.ios.ios_l2_interfaces:
