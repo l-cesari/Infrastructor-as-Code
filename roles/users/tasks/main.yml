@@ -6,7 +6,7 @@
 
 - name: Check if user configuration needs update
   ansible.builtin.set_fact:
-    update_users: "{{ current_user_config.stdout[0] | regex_search('username ' + item.name + ' privilege ' + item.privilege + ' secret ' + item.secret, none) is none }}"
+    update_users: "{{ current_user_config.stdout[0] | regex_search('username ' ~ str(item.name) ~ ' privilege ' ~ str(item.privilege) ~ ' secret ' ~ str(item.secret), none) is none }}"
   loop: "{{ local_users }}"
 
 - name: Configure local admin users
