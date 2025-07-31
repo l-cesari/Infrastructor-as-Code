@@ -1,0 +1,4 @@
+local_users:
+  - name: admin
+    privilege: 15
+    secret: "cisco"     
