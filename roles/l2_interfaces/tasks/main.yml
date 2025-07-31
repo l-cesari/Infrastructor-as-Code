@@ -27,4 +27,4 @@
           vlan: "{{ item.access_vlan }}"
           state: merged
   loop: "{{ l2_interfaces }}"
-  when: l2_interfaces.l2_mode == 'access'
+  when: item.l2_mode == 'access'
