@@ -23,8 +23,9 @@
   cisco.ios.ios_l2_interfaces:
     config:
       - name: "{{ item.name }}"
+        mode: access
         access:
           vlan: "{{ item.access_vlan }}"
-          state: merged
+    state: merged
   loop: "{{ l2_interfaces }}"
   when: item.l2_mode == 'access'
