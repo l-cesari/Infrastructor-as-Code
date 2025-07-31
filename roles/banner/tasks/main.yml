@@ -1,16 +1,5 @@
-- name: Gather current banner
-  cisco.ios.ios_command:
-    commands:
-      - show running-config | include banner motd
-  register: current_banner
-
-- name: Check if banner needs update
-  ansible.builtin.set_fact:
-    update_banner: "{{ current_banner.stdout[0] != lookup('template', 'banner.j2') }}"
-
 - name: Set banner
   cisco.ios.ios_banner:
     banner: motd
     text: "{{ lookup('template', 'banner.j2') }}"
     state: present
-  when: update_banner
