@@ -19,9 +19,9 @@ l2_interfaces:
     encapsulation: dot1q
     switchport: true
   - name : GigabitEthernet0/3
-    l2_mode: access
+    l2_mode: trunk
     access_vlan: 10
-    switchport: true
     trunk_vlans: "10,20,30,99,111"
     native_vlan: 111
     encapsulation: dot1q
+    switchport: true
